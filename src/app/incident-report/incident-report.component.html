@@ -1,0 +1,45 @@
+<div style="text-align:center; margin-top:20px;">
+  <h1>{{ title() }}</h1>
+</div>
+<hr>
+<h4>Date</h4>
+    <input type="date" [value]="date()"
+        (input)="date.set($any($event.target).value)" placeholder="Date">
+<h4>Location</h4>
+    <input type="text" [value]="location()"
+        (input)="location.set($any($event.target).value)" placeholder="Location"> 
+<h4>Incident Type</h4>
+    <input type="text" [value]="incidentType()"
+        (input)="incidentType.set($any($event.target).value)" placeholder="Flood, Typhoon, Landslide, etc.">
+<h4>Damage level</h4>
+    <input type="text" [value]="damageLevel()"
+        (input)="damageLevel.set($any($event.target).value)" placeholder="Minor / Moderate / Severe">
+<h4>Remarks</h4>
+    <input type="text" [value]="remarks()"
+        (input)="remarks.set($any($event.target).value)" placeholder="Remarks">
+<button (click)="addRecord()">Add Record</button>
+
+
+<table style="margin: auto;">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Location</th>
+      <th>Incident Type</th>
+      <th>Damage Level</th>
+      <th>Remarks</th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let disaster_incidents of disaster_incidents" style="margin-bottom:10px;">
+    <td><input [value]="disaster_incidents.date" (input)="disaster_incidents.date = $any($event.target).value"></td>
+    <td><input [value]="disaster_incidents.loc" (input)="disaster_incidents.loc = $any($event.target).value"></td>
+    <td><input [value]="disaster_incidents.type" (input)="disaster_incidents.type = $any($event.target).value"></td>
+    <td><input [value]="disaster_incidents.level" (input)="disaster_incidents.level = $any($event.target).value"></td>
+    <td><input [value]="disaster_incidents.rem" (input)="disaster_incidents.rem = $any($event.target).value"></td>
+      <button (click)="updateRecord(disaster_incidents.id, disaster_incidents.date, disaster_incidents.loc, disaster_incidents.type, disaster_incidents.level, disaster_incidents.rem)">Update</button>
+      <button (click)="deleteRecord(disaster_incidents.id)">Delete</button>
+  </tr>
+  </tbody>
+</table>
+

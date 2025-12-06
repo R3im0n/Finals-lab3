@@ -1,0 +1,45 @@
+<div style="text-align:center; margin-top:20px;">
+  <h1>{{ title() }}</h1>
+</div>
+<hr>
+<h4>Date</h4>
+    <input type="date" [value]="date()"
+        (input)="date.set($any($event.target).value)" placeholder="Date">
+<h4>Barangay</h4>
+    <input type="text" [value]="barangay()"
+        (input)="barangay.set($any($event.target).value)" placeholder="Barangay"> 
+<h4>No. of Families</h4>
+    <input type="text" [value]="numberOfFamilies()"
+        (input)="numberOfFamilies.set($any($event.target).value)" placeholder="Number of Families">
+<h4>Relief Items</h4>
+    <input type="text" [value]="reliefItems()"
+        (input)="reliefItems.set($any($event.target).value)" placeholder="Relief Items">
+<h4>Distributor</h4>
+    <input type="text" [value]="distributedBy()"
+        (input)="distributedBy.set($any($event.target).value)" placeholder="Distributed by">
+<button (click)="addRelief()">Add Record</button>
+
+
+<table style="margin: auto;">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Barangay</th>
+      <th>Number of Families</th>
+      <th>Relief Items</th>
+      <th>Distributor</th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let relief_distribution of relief_distribution" style="margin-bottom:10px;">
+    <td><input [value]="relief_distribution.date" (input)="relief_distribution.date = $any($event.target).value"></td>
+    <td><input [value]="relief_distribution.barangay" (input)="relief_distribution.barangay = $any($event.target).value"></td>
+    <td><input [value]="relief_distribution.numFam" (input)="relief_distribution.NumFam = $any($event.target).value"></td>
+    <td><input [value]="relief_distribution.items" (input)="relief_distribution.items = $any($event.target).value"></td>
+    <td><input [value]="relief_distribution.dist" (input)="relief_distribution.dist = $any($event.target).value"></td>
+      <button (click)="updateRecord(relief_distribution.id, relief_distribution.date, relief_distribution.barangay, relief_distribution.numFam, relief_distribution.items, relief_distribution.dist)">Update</button>
+      <button (click)="deleteRelief(relief_distribution.id)">Delete</button>
+  </tr>
+  </tbody>
+</table>
+

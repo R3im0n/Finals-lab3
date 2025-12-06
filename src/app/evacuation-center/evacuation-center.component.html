@@ -1,0 +1,45 @@
+<div style="text-align:center; margin-top:20px;">
+  <h1>{{ title() }}</h1>
+</div>
+<hr>  
+<h4>Center name</h4>
+    <input type="text" [value]="centerName()"
+        (input)="centerName.set($any($event.target).value)" placeholder="Center Name">
+<h4>Barangay</h4>
+    <input type="text" [value]="barangay()"
+        (input)="barangay.set($any($event.target).value)" placeholder="Barangay">
+<h4>Capacity</h4>
+    <input type="number" [value]="capacity()"
+        (input)="capacity.set($any($event.target).value)" placeholder="Capacity">
+<h4>Current Population</h4>
+    <input type="number" [value]="currentPopulation()"
+        (input)="currentPopulation.set($any($event.target).value)" placeholder="Current Population">
+<h4>Status</h4>
+    <input type="text" [value]="status()"
+        (input)="status.set($any($event.target).value)" placeholder="Status">
+<button (click)="addCenter()">Add Record</button>
+
+
+<table style="margin: auto;">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Barangay</th>
+      <th>Capacity</th>
+      <th>Current Population</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let evacuation_centers of evacuation_centers" style="margin-bottom:10px;">
+    <td><input [value]="evacuation_centers.name" (input)="evacuation_centers.name = $any($event.target).value"></td>
+    <td><input [value]="evacuation_centers.barangay" (input)="evacuation_centers.barangay = $any($event.target).value"></td>
+    <td><input [value]="evacuation_centers.cap" (input)="evacuation_centers.cap = $any($event.target).value"></td>
+    <td><input [value]="evacuation_centers.population" (input)="evacuation_centers.population = $any($event.target).value"></td>
+    <td><input [value]="evacuation_centers.stat" (input)="evacuation_centers.stat = $any($event.target).value"></td>
+      <button (click)="updateRecord(evacuation_centers.id, evacuation_centers.date, evacuation_centers.loc, evacuation_centers.type, evacuation_centers.level, evacuation_centers.rem)">Update</button>
+      <button (click)="deleteRecord(evacuation_centers.id)">Delete</button>
+  </tr>
+  </tbody>
+</table>
+
